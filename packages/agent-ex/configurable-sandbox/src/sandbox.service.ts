@@ -14,7 +14,7 @@ import { Sandbox } from "@morlay/dsh-sandbox/contract";
 import { inject, Injectable, Logger, type Context } from "@morlay/zephyr";
 import { fromCordis } from "@morlay/zephyr/compat";
 import { SandboxRules, type SandboxSettings } from "@morlay/configurable-sandbox/contract";
-import { extendConfinedArgv } from "./dialects.ts";
+import { extendConfinedArgv, keepCallerPidNamespace } from "./dialects.ts";
 import { hasMethodOf, serviceNamedOf } from "./shape.ts";
 import {
   compileRules,
@@ -79,11 +79,16 @@ export class ConfigurableSandboxProvider extends LocalSandboxProvider {
     signal?: AbortSignal,
   ): Promise<ConfinedArgv> {
     const confined = await super.confine(argv, policy, signal);
+    const wrapped = this.rules.hostPidFor(undefined)
+      ? keepCallerPidNamespace(confined.argv)
+      : confined.argv;
     const rules = this.rulesFor(policy.workspaceRoot);
     // `rw` 只在 `workspace-write` 下生效：显式选定的只读边界不因额外可写根放松。
     const effective = policy.mode === "workspace-write" ? rules : withoutAllowRoots(rules);
-    if (isEmptyRules(effective)) return confined;
-    return { ...confined, argv: await extendConfinedArgv(confined.argv, effective) };
+    if (isEmptyRules(effective)) {
+      return wrapped === confined.argv ? confined : { ...confined, argv: wrapped };
+    }
+    return { ...confined, argv: await extendConfinedArgv(wrapped, effective) };
   }
 
   // 规则源是启动时读一次的那份：按工作区缓存编译结果。

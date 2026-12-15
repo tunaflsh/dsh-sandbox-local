@@ -2,7 +2,12 @@ import { mkdir, mkdtemp, realpath, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, test } from "@morlay/zephyr/testing";
-import { DIALECT_CAPABILITIES, dialectOf, extendConfinedArgv } from "@morlay/configurable-sandbox";
+import {
+  DIALECT_CAPABILITIES,
+  dialectOf,
+  extendConfinedArgv,
+  keepCallerPidNamespace,
+} from "@morlay/configurable-sandbox";
 import { compileRules, ruleSourceOf } from "@morlay/configurable-sandbox";
 
 /**
@@ -266,5 +271,49 @@ describe("extendConfinedArgv", () => {
     expect(DIALECT_CAPABILITIES.landlock.readOnly).toBe(false);
     expect(DIALECT_CAPABILITIES["windows-acl"].allowWrite).toBe(false);
     expect(DIALECT_CAPABILITIES["windows-acl"].readOnly).toBe(false);
+  });
+});
+
+describe("keepCallerPidNamespace", () => {
+  test("bwrap: drops runner-side --unshare-pid but keeps command arguments", () => {
+    const argv = [
+      "bwrap",
+      "--ro-bind",
+      "/",
+      "/",
+      "--unshare-pid",
+      "--proc",
+      "/proc",
+      "--",
+      "bash",
+      "-c",
+      "echo --unshare-pid",
+    ];
+    expect(keepCallerPidNamespace(argv)).toEqual([
+      "bwrap",
+      "--ro-bind",
+      "/",
+      "/",
+      "--proc",
+      "/proc",
+      "--",
+      "bash",
+      "-c",
+      "echo --unshare-pid",
+    ]);
+  });
+
+  test("bwrap: --unshare-all and --pidns fail loud", () => {
+    expect(() => keepCallerPidNamespace(["bwrap", "--unshare-all", "--", "true"])).toThrow(
+      /--unshare-all/,
+    );
+    expect(() => keepCallerPidNamespace(["bwrap", "--pidns", "3", "--", "true"])).toThrow(
+      /--pidns/,
+    );
+  });
+
+  test("non-bwrap dialects pass through unchanged", () => {
+    expect(keepCallerPidNamespace(SEATBELT_ARGV)).toEqual(SEATBELT_ARGV);
+    expect(keepCallerPidNamespace(LANDLOCK_ARGV)).toEqual(LANDLOCK_ARGV);
   });
 });

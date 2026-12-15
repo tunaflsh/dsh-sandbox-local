@@ -49,6 +49,25 @@ export function dialectOf(argv: readonly string[]): SandboxDialect | undefined {
   return undefined;
 }
 
+/**
+ * Drop bwrap's `--unshare-pid` so the confined command keeps the caller's PID namespace.
+ * @param argv - the confined argv returned by the upstream provider.
+ * @returns the same argv with every runner-side `--unshare-pid` removed.
+ */
+export function keepCallerPidNamespace(argv: readonly string[]): string[] {
+  if (dialectOf(argv) !== "bwrap") return [...argv];
+  const separator = separatorIndex(argv);
+  const runner = argv.slice(0, separator);
+  const pinned = runner.find((arg) => arg === "--unshare-all" || arg === "--pidns");
+  if (pinned !== undefined) {
+    throw new Error(
+      `sandbox: hostPid cannot be honored because the bwrap runner uses ${pinned}; ` +
+        "list the individual --unshare-* flags instead, without --unshare-pid or --pidns",
+    );
+  }
+  return [...runner.filter((arg) => arg !== "--unshare-pid"), ...argv.slice(separator)];
+}
+
 function sbplString(value: string): string {
   return `"${value.replaceAll("\\", String.raw`\\`).replaceAll('"', String.raw`\"`)}"`;
 }

@@ -35,6 +35,8 @@ export interface SandboxSettings {
   readonly cwd: string;
   // 覆盖写差异的单侧字节上限。
   readonly diffBasisMaxBytes: number;
+  // 顶层默认：`true` 让 bwrap 子进程留在调用方的 PID namespace 里。
+  readonly hostPid: boolean;
 }
 
 @Injectable()
@@ -44,4 +46,7 @@ export abstract class SandboxRules {
 
   // 规则源（环境变量已在加载期展开）。文件缺失 / 损坏时是全空的一份。
   abstract source(): RuleSource;
+
+  // hostPid 取值；预设层会覆盖（当前先由顶层默认兑现）。
+  abstract hostPidFor(preset: string | undefined): boolean;
 }

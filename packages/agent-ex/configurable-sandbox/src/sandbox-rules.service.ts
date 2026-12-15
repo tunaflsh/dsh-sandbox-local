@@ -21,6 +21,7 @@ const KNOWN_KEYS: ReadonlySet<string> = new Set([
   "probeTimeoutMs",
   "cwd",
   "diffBasisMaxBytes",
+  "hostPid",
 ]);
 
 // 每次新建：模块级常量会被多个实例（多个 app）共享，前一个用例的规则会漏到后一个。
@@ -44,6 +45,7 @@ function defaults(cwd: string): SandboxSettings {
     probeTimeoutMs: 5_000,
     cwd,
     diffBasisMaxBytes: 10 * 1024 * 1024,
+    hostPid: false,
   };
 }
 
@@ -90,6 +92,12 @@ function text(value: unknown, field: string, fallback: string): string {
   return value;
 }
 
+function booleanOf(value: unknown, field: string, fallback: boolean): boolean {
+  if (value === undefined) return fallback;
+  if (typeof value !== "boolean") throw new TypeError(`"${field}" must be a boolean`);
+  return value;
+}
+
 @Injectable()
 export class SandboxRulesDefault extends SandboxRules implements OnInit {
   private readonly file = inject(SandboxFile);
@@ -125,6 +133,10 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
 
   source(): RuleSource {
     return this.rules;
+  }
+
+  hostPidFor(_preset: string | undefined): boolean {
+    return this.settings().hostPid;
   }
 
   // 解析一份 toml；任何一处坏掉都给 `undefined`（= 沿用默认值与空规则），并 warn 一条点名。
@@ -164,6 +176,7 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
           "diffBasisMaxBytes",
           base.diffBasisMaxBytes,
         ),
+        hostPid: booleanOf(document["hostPid"], "hostPid", base.hostPid),
       };
     } catch (error) {
       return this.degraded(`has a wrongly typed field (${String(error)})`);
