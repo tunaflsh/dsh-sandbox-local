@@ -1,0 +1,55 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "dsh-notify",
+        "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+        "@morlay/sandbox-profile",
+        "dsh-mermaid",
+        "@beihaizb/dsh-notebook",
+        "@reed-io/dsh-workspace-move",
+        "dsh-rewind-plugin",
+        "@netcatty/dsh-session",
+        "cua-computer-use",
+        "dsh-job-monitor",
+        "dsh-plugin-agent-tree",
+        "dsh-markdown-bubble",
+        "dsh-reply-session-references",
+        "dsh-conversation-find",
+        "dsh-subagent-archive",
+        "dsh-tool-gate",
+        "@deepseek-ai/dsh-experimental-voice-input-bundle",
+        "dsh-safe-plugin-manager",
+        "dsh-plugin-tether",
+        "dsh-todo-notes",
+        "dsh-better-workspace"
+      ]
+    }
+  },
+  "dependencies": {
+    "@beihaizb/dsh-notebook": "0.4.2",
+    "@morlay/sandbox-profile": "file:/home/tunaflsh/dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz",
+    "@netcatty/dsh-session": "link:/home/tunaflsh/dsh/dsh-session",
+    "@reed-io/dsh-workspace-move": "0.2.5",
+    "cua-computer-use": "^0.2.0",
+    "dsh-better-workspace": "github:tunaflsh/dsh-better-workspace",
+    "dsh-conversation-find": "0.3.5",
+    "dsh-job-monitor": "3.6.5",
+    "dsh-markdown-bubble": "github:tunaflsh/dsh-markdown-bubble",
+    "dsh-mermaid": "0.5.2",
+    "dsh-notify": "https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz",
+    "dsh-plugin-agent-tree": "github:tunaflsh/dsh-agent-tree",
+    "dsh-plugin-tether": "github:tunaflsh/dsh-tether",
+    "dsh-reply-session-references": "github:tunaflsh/dsh-reply-session-references",
+    "dsh-rewind-plugin": "github:tunaflsh/dsh-rewind",
+    "dsh-safe-plugin-manager": "github:tunaflsh/dsh-safe-plugin-manager",
+    "dsh-subagent-archive": "github:tunaflsh/dsh-subagent-archive",
+    "dsh-todo-notes": "github:tunaflsh/dsh-todo-notes",
+    "dsh-tool-gate": "github:tunaflsh/dsh-tool-gate"
+  }
+}

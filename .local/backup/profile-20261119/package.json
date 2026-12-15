@@ -1,0 +1,54 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "dsh-notify",
+        "dsh-glob-replace",
+        "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+        "@morlay/sandbox-profile",
+        "@beihaizb/dsh-envsel",
+        "dsh-plugin-tether",
+        "dsh-mermaid",
+        "dsh-markdown-bubble",
+        "@beihaizb/dsh-notebook",
+        "@reed-io/dsh-workspace-move",
+        "dsh-rewind-plugin",
+        "@netcatty/dsh-session",
+        "dsh-better-workspace",
+        "cua-computer-use",
+        "@lizimin/dsh-session-search",
+        "dsh-tool-gate",
+        "dsh-safe-plugin-manager",
+        "dsh-job-monitor",
+        "dsh-plugin-agent-tree",
+        "dsh-todo-notes"
+      ]
+    }
+  },
+  "dependencies": {
+    "@beihaizb/dsh-envsel": "0.3.1",
+    "@beihaizb/dsh-notebook": "0.4.2",
+    "@lizimin/dsh-session-search": "link:/home/tunaflsh/dsh/dsh-session-search",
+    "@morlay/sandbox-profile": "file:/home/tunaflsh/dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz",
+    "@netcatty/dsh-session": "link:/home/tunaflsh/dsh/dsh-session",
+    "@reed-io/dsh-workspace-move": "0.2.3",
+    "cua-computer-use": "^0.2.0",
+    "dsh-better-workspace": "link:/home/tunaflsh/dsh/dsh-better-workspace",
+    "dsh-glob-replace": "github:tunaflsh/dsh-glob-replace",
+    "dsh-job-monitor": "3.6.5",
+    "dsh-markdown-bubble": "^0.1.5",
+    "dsh-mermaid": "^0.4.5",
+    "dsh-notify": "https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz",
+    "dsh-plugin-agent-tree": "link:/home/tunaflsh/dsh/dsh-plugin-agent-tree",
+    "dsh-plugin-tether": "file:/home/tunaflsh/dsh/dsh-tether-plugin/dist/dsh-plugin-tether-0.1.31.tgz",
+    "dsh-rewind-plugin": "link:/home/tunaflsh/dsh/dsh-rewind-plugin",
+    "dsh-safe-plugin-manager": "link:/home/tunaflsh/dsh/dsh-safe-plugin-manager",
+    "dsh-todo-notes": "link:/home/tunaflsh/dsh/dsh-todo-notes",
+    "dsh-tool-gate": "link:/home/tunaflsh/dsh/dsh-tool-gate"
+  }
+}

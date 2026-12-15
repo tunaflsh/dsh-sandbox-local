@@ -1,0 +1,38 @@
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "dsh-notify",
+        "dsh-glob-replace",
+        "dsh-plugin-tether",
+        "@beihaizb/dsh-notebook",
+        "@beihaizb/dsh-envsel",
+        "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+        "@lizimin/dsh-session-search",
+        "dsh-session-clean",
+        "dsh-rewind-plugin",
+        "dsh-pointer-control",
+        "dsh-global-todo",
+        "@morlay/sandbox-profile"
+      ]
+    }
+  },
+  "dependencies": {
+    "@beihaizb/dsh-envsel": "0.3.0",
+    "@beihaizb/dsh-notebook": "0.3.1",
+    "@lizimin/dsh-session-search": "link:/home/tunaflsh/dsh-session-search",
+    "@morlay/sandbox-profile": "file:/home/tunaflsh/dsh-hardening/morlay-sandbox-profile-0.0.12-alpha.0.tgz",
+    "dsh-glob-replace": "github:tunaflsh/dsh-glob-replace",
+    "dsh-global-todo": "^0.23.2",
+    "dsh-notify": "https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz",
+    "dsh-plugin-tether": "0.1.25",
+    "dsh-pointer-control": "link:/home/tunaflsh/minecraft-jvm-ab/tools/pointer-control",
+    "dsh-rewind-plugin": "0.21.0",
+    "dsh-session-clean": "^1.6.2"
+  }
+}

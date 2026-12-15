@@ -1,0 +1,542 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: false
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@beihaizb/dsh-notebook':
+        specifier: 0.4.2
+        version: 0.4.2
+      '@morlay/sandbox-profile':
+        specifier: file:/home/tunaflsh/dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz
+        version: file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz(@deepseek-ai/cosmokit@1.9.0)(@deepseek-ai/schemastery@3.19.0)
+      '@netcatty/dsh-session':
+        specifier: link:/home/tunaflsh/dsh/dsh-session
+        version: link:../../../../dsh/dsh-session
+      '@reed-io/dsh-workspace-move':
+        specifier: 0.2.5
+        version: 0.2.5
+      cua-computer-use:
+        specifier: ^0.2.0
+        version: 0.2.0(@deepseek-ai/schemastery@3.19.0)
+      dsh-better-workspace:
+        specifier: github:tunaflsh/dsh-better-workspace
+        version: https://codeload.github.com/tunaflsh/dsh-better-workspace/tar.gz/cc21c26ab4ece291f1d7a5dd3d0c63afd7b0328e(@deepseek-ai/schemastery@3.19.0)
+      dsh-conversation-find:
+        specifier: 0.3.5
+        version: 0.3.5
+      dsh-job-monitor:
+        specifier: 3.6.5
+        version: 3.6.5
+      dsh-markdown-bubble:
+        specifier: github:tunaflsh/dsh-markdown-bubble
+        version: https://codeload.github.com/tunaflsh/dsh-markdown-bubble/tar.gz/1f24d072e9b3934f9762291e8905150517840d1a
+      dsh-mermaid:
+        specifier: 0.5.2
+        version: 0.5.2
+      dsh-notify:
+        specifier: https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz
+        version: https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz
+      dsh-plugin-agent-tree:
+        specifier: github:tunaflsh/dsh-agent-tree
+        version: https://codeload.github.com/tunaflsh/dsh-agent-tree/tar.gz/a38010f6e9a9bb55cbc5adb488f43d4f6fe0b4c8
+      dsh-plugin-tether:
+        specifier: github:tunaflsh/dsh-tether
+        version: https://codeload.github.com/tunaflsh/dsh-tether/tar.gz/7294ffcd1ff14004d16e37d4dd7c835f2337e9e2
+      dsh-reply-session-references:
+        specifier: github:tunaflsh/dsh-reply-session-references
+        version: https://codeload.github.com/tunaflsh/dsh-reply-session-references/tar.gz/47780901471d4ca8b941968f55520b456b5229f7
+      dsh-rewind-plugin:
+        specifier: github:tunaflsh/dsh-rewind
+        version: https://codeload.github.com/tunaflsh/dsh-rewind/tar.gz/7301bb77b566862addd1027ae9042a9a07d08fe4(@deepseek-ai/schemastery@3.19.0)
+      dsh-safe-plugin-manager:
+        specifier: github:tunaflsh/dsh-safe-plugin-manager
+        version: https://codeload.github.com/tunaflsh/dsh-safe-plugin-manager/tar.gz/a6b0f54c094db7eb5dbfe21eaddcf0edcfddc837
+      dsh-subagent-archive:
+        specifier: github:tunaflsh/dsh-subagent-archive
+        version: https://codeload.github.com/tunaflsh/dsh-subagent-archive/tar.gz/ef1c351439e493170012dde72092bbfe8dfaee9c
+      dsh-todo-notes:
+        specifier: github:tunaflsh/dsh-todo-notes
+        version: https://codeload.github.com/tunaflsh/dsh-todo-notes/tar.gz/ec3deb21abb128c302af76dd4a9c8ebddbbddefa
+      dsh-tool-gate:
+        specifier: github:tunaflsh/dsh-tool-gate
+        version: https://codeload.github.com/tunaflsh/dsh-tool-gate/tar.gz/8c3aa3f374a583e2ee030fc3ff2dbcdc550befcd
+
+packages:
+
+  '@beihaizb/dsh-notebook@0.4.2':
+    resolution: {integrity: sha512-Y0dPT5B2MZjf9v+eyw6WkwQ6WWgA26124wmSFk3P/2Fz86WbRVQvmAWvSRzhTfvAMDU0LExSqWCah1sxmMjXtg==}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+      '@deepseek-ai/dsh-tools': ^0.1.0-rc.6 || ^0.2.0-rc.1
+
+  '@codemirror/autocomplete@6.20.4':
+    resolution: {integrity: sha512-yF8RhOf2SXlg00+qtupzLhrglcas61boqaONiNcbPIebHCpJocpqTBA6dyrtUrQO47hqyTdeob/3XnYilT7TaQ==}
+
+  '@codemirror/commands@6.11.1':
+    resolution: {integrity: sha512-O/4hG3SC1YwcmQ0d2UVNDs+AsaNWd1iHVxbTeEBuqH+6bExAiPK3iS/BvpY6rZGURALv4ZD3sIgcCmRvw3ehBg==}
+
+  '@codemirror/lang-python@6.2.1':
+    resolution: {integrity: sha512-IRjC8RUBhn9mGR9ywecNhB51yePWCGgvHfY1lWN/Mrp3cKuHr0isDKia+9HnvhiWNnMpbGhWrkhuWOc09exRyw==}
+
+  '@codemirror/language@6.13.1':
+    resolution: {integrity: sha512-zfvU2r3TyylQLMj/te+5CnQ0rSqZi8B1oTCBbQkagcLW4Xc6imab6qN+pEJhsuNOLaJqiRyBXp9UhWA1DhVvDw==}
+
+  '@codemirror/state@6.7.6':
+    resolution: {integrity: sha512-kAz+AncRtKuIknedxT1bq4XwXv4UowhbkHU1myPrtVb/jZtImWuV5BXzv5vK6i3kYACsdiZiQKFQQ5Mq7elW8w==}
+
+  '@codemirror/streamparser@6.0.0':
+    resolution: {integrity: sha512-JTFPF6xrfjt0mnfGPgzcLiMwYmvIyNaoizp8BYzv8FE8KrT6GBGDZ190rtt+O7Wke3gG/MFHyiY9YGNeimof4w==}
+
+  '@codemirror/theme-one-dark@6.1.3':
+    resolution: {integrity: sha512-NzBdIvEJmx6fjeremiGp3t/okrLPYT0d9orIc7AFun8oZcRk58aejkqhv6spnz4MLAevrKNPMQYXEWMg4s+sKA==}
+
+  '@codemirror/view@6.43.15':
+    resolution: {integrity: sha512-HHsfpqFeHyXLs983pSRe38Xajs0vFWZQ2BuX0m7Ki8w3jZ5iD8cuR3lBz2/5/X53Dhf32SBHKh6rtSTB6tKeGw==}
+
+  '@deepseek-ai/cosmokit@1.9.0':
+    resolution: {integrity: sha512-5O1S53mZiJyZYcvxxD0Qv1EY7qFPSxbGyD8CbVK6gw7W9FvcXZj2YIX1ZkOqyQQ3Xt2rFkZDHJv0+V3Zmmp8CA==}
+
+  '@deepseek-ai/schemastery@3.19.0':
+    resolution: {integrity: sha512-bDXoYQa7ghAhmdYD5VPlzKxEzJV/aKkz5l4V5h1u06z8GAPN1ROewSjvR9WiXhpa52E9fng8lpH5QdCRIQgnyQ==}
+
+  '@lezer/common@1.5.5':
+    resolution: {integrity: sha512-Pw7PVCndruF1pb3ebCxpSVpkMHSDjwRCLcTRw+RizUKco5QbWylwq2g4lnG/RYN7yTTQDXE9F77MwtkAyphrjg==}
+
+  '@lezer/highlight@1.2.5':
+    resolution: {integrity: sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==}
+
+  '@lezer/lr@1.4.12':
+    resolution: {integrity: sha512-On9HU4oMMiHPMkQDgoTnGahjgG5n/MkN38CgG77sMraKLL+3JBbeQNi1FcCXV9QRqwF9/BUXP3caHyJC1fBOTQ==}
+
+  '@lezer/python@1.1.19':
+    resolution: {integrity: sha512-MhQIURHRytsNzP/YXnqpYKW6la6voAH3kyplTOOiCdjyFY6cWWGFVmYVdHIPrElqSDf4iCDktQCockB9FxuhzQ==}
+
+  '@marijn/find-cluster-break@1.0.4':
+    resolution: {integrity: sha512-Wy0V7+SGUjnF9/TkiM1hKVDPj7jKXduPNboMVtHTA8dySMURWqfg/JZ9E2Sq8JgSJmkl7k7Qe9FLeMSrSraWmQ==}
+
+  '@morlay/dsh-sandbox-local@file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-dsh-sandbox-local-0.0.16.tgz':
+    resolution: {integrity: sha512-7yG7begX32kL+d9EzyBAOdIruiLOKllZVhnWw2/IPLoWf1h4YWsJSFdleFKBaGatshBp9jeAez80qo5H/u1p6g==, tarball: file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-dsh-sandbox-local-0.0.16.tgz}
+    version: 0.0.16
+    engines: {dsh: '>= 0.2.2-rc.1 < 0.2.3'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.6-alpha.1
+      '@deepseek-ai/cosmokit': ^1.8.7-alpha.1
+      '@deepseek-ai/dsh-agent': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-client-locale': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-client-ui-slots': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-fs': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-fs-local': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-fs-sandbox': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-sandbox': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-sandbox-local': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-sandbox-policy': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-session': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-system-prompt': ^0.2.2-alpha.2
+      '@deepseek-ai/dsh-user-approval': ^0.2.2-alpha.2
+      '@deepseek-ai/schemastery': ^3.18.6-alpha.1
+
+  '@morlay/sandbox-profile@file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz':
+    resolution: {integrity: sha512-SPbh/ykK4ZZOglLtlukxIi/5L5Dhx36b3avyD1lKR6kHUXE3CSWOXljwk4rO+iAAbxZWUaE6MMm93h+hUFiyDg==, tarball: file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz}
+    version: 0.0.14
+    engines: {dsh: '>= 0.2.2-rc.1 < 0.2.3'}
+
+  '@reed-io/dsh-workspace-move@0.2.5':
+    resolution: {integrity: sha512-h/zjMUSYTUBUhFBaPsNvrrXkA9q5GukOgHwuhYFG477sAcvH6qR2cyhQ46BDTIKdXJzR0XdFJg4Ox9Sz3Y6lDA==}
+    engines: {dsh: '>=0.2.0-rc.1 <0.3.0-0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': '>=4.0.1 <5.0.0'
+      '@deepseek-ai/dsh-tools': '>=0.2.0-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-workspace': '>=0.2.0-rc.1 <0.3.0-0'
+    peerDependenciesMeta:
+      '@deepseek-ai/cordis':
+        optional: true
+      '@deepseek-ai/dsh-tools':
+        optional: true
+      '@deepseek-ai/dsh-workspace':
+        optional: true
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  crelt@1.0.7:
+    resolution: {integrity: sha512-aK6BbWfhf4U/wCcLHKPJl/xa6VkVstRaPywWtMKGwuOLc/wZTyQYuoxgvZnNsBvv7Kg3YTBQYYBCggcviQczuA==}
+
+  cua-computer-use@0.2.0:
+    resolution: {integrity: sha512-T6b6zsj4P7bnGhhVyaSTTDbbOSusMl2wFL4mg2UNZWxRjOG1Mk+lCDyRpAPuUve0s43gev/BOSQIn0nkY9A4kw==}
+    engines: {node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+      '@deepseek-ai/schemastery': ^3.18.1
+
+  dsh-better-workspace@https://codeload.github.com/tunaflsh/dsh-better-workspace/tar.gz/cc21c26ab4ece291f1d7a5dd3d0c63afd7b0328e:
+    resolution: {gitHosted: true, integrity: sha512-bg2p+z3D/mG8hPPXylZa6+y5bAZar4UXxFb3TdrsNaE1cV2EpKB/rakYiDxYzVi/uWxLvTuYMdL+ECKP5ORtQg==, tarball: https://codeload.github.com/tunaflsh/dsh-better-workspace/tar.gz/cc21c26ab4ece291f1d7a5dd3d0c63afd7b0328e}
+    version: 0.44.1
+    engines: {dsh: '>=0.2.2-rc.1', node: '>=24.9.0'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.0.1
+      '@deepseek-ai/dsh': '>=0.2.2-rc.1'
+      '@deepseek-ai/schemastery': ^3.19.0
+      zod: ^4.4.3
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh':
+        optional: true
+
+  dsh-conversation-find@0.3.5:
+    resolution: {integrity: sha512-inKCSCqvLnPlYqWYWLKCYd1azJcWFuR6Bi8V6MIsycbVgJhNHR2gRi5NSqwzpj42GthcQDry1nJnnihQwVMYOw==}
+    engines: {node: '>=20'}
+
+  dsh-job-monitor@3.6.5:
+    resolution: {integrity: sha512-I0deESmCSm5QP6EWe+zE4lyIbcR0fR39CezdAYJZRVGbYva61jmj5PvVFXlokdbyxztbKjBrprM2qd5kuQT4Gw==}
+    engines: {dsh: '>=0.2.0'}
+
+  dsh-markdown-bubble@https://codeload.github.com/tunaflsh/dsh-markdown-bubble/tar.gz/1f24d072e9b3934f9762291e8905150517840d1a:
+    resolution: {gitHosted: true, integrity: sha512-TivUUYh/hoYMgCYYxVYe44BCLGTt888jtuvnZ5B1gkgVJoSdr1kUfa/6WJvL5YnLyQ6Zt5ijkOgYyCbT3d3f9A==, tarball: https://codeload.github.com/tunaflsh/dsh-markdown-bubble/tar.gz/1f24d072e9b3934f9762291e8905150517840d1a}
+    version: 0.2.3
+    engines: {node: '>=22'}
+
+  dsh-mermaid@0.5.2:
+    resolution: {integrity: sha512-deRqCksLrVXbVl/fdv1Qui2VaqqCx1jZnHHRS4ISA5Qx4NhXFBzMMorC3e1O/60GA4qNnGQq93FxGHxFnEuaQw==}
+    engines: {node: '>=22.19.0'}
+    hasBin: true
+
+  dsh-notify@https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz:
+    resolution: {integrity: sha512-VIp3p+Uj0h0CrBpCjiOi19Rha9XHNlkHpp2hj7dad+HgKrDVURXc0Cz0LLL8Lotsc2IacN/VBQEwDEXUEmRn+g==, tarball: https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz}
+    version: 0.1.0
+    engines: {node: ^22.19 || >=24}
+
+  dsh-plugin-agent-tree@https://codeload.github.com/tunaflsh/dsh-agent-tree/tar.gz/a38010f6e9a9bb55cbc5adb488f43d4f6fe0b4c8:
+    resolution: {gitHosted: true, integrity: sha512-tjal/ZBQ/qEkoOqt8ixwj41MGHjlTA1bfncW344qPqAROEhYDHItEsLxqr5dW0IJ4/cWiz7Nf9B8JpAFssBQKw==, tarball: https://codeload.github.com/tunaflsh/dsh-agent-tree/tar.gz/a38010f6e9a9bb55cbc5adb488f43d4f6fe0b4c8}
+    version: 0.1.7
+    engines: {dsh: '>=0.2.0-rc.2 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.2.0-rc.2 <0.3.0'
+
+  dsh-plugin-tether@https://codeload.github.com/tunaflsh/dsh-tether/tar.gz/7294ffcd1ff14004d16e37d4dd7c835f2337e9e2:
+    resolution: {gitHosted: true, integrity: sha512-YzZVqSebvwNbeaXtUIYXww6zLh+pEOoDuKslX/M1T0OhAQFUs6IXgN5lDMHyI8Yx+i7zNwQjH+5waAK8vHO/YQ==, tarball: https://codeload.github.com/tunaflsh/dsh-tether/tar.gz/7294ffcd1ff14004d16e37d4dd7c835f2337e9e2}
+    version: 0.1.35
+    peerDependencies:
+      '@deepseek-ai/dsh-host-directory-picker-browse': '>=0.1.0-rc.7 <0.1.1-0 || >=0.1.2-alpha.0 <0.1.3-0 || >=0.1.5-alpha.0 <0.1.8-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-alpha.1 <0.2.2-0 || >=0.2.2-alpha.2 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0'
+      '@deepseek-ai/dsh-host-webserver': '>=0.1.0-rc.7 <0.1.1-0 || >=0.1.2-alpha.0 <0.1.3-0 || >=0.1.5-alpha.0 <0.1.8-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-alpha.1 <0.2.2-0 || >=0.2.2-alpha.2 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0'
+      '@deepseek-ai/dsh-user-approval': '>=0.1.0-rc.7 <0.1.1-0 || >=0.1.2-alpha.0 <0.1.3-0 || >=0.1.5-alpha.0 <0.1.8-0 || >=0.2.0-rc.2 <0.2.1-0 || >=0.2.1-alpha.1 <0.2.2-0 || >=0.2.2-alpha.2 <0.2.3-0 || >=0.2.3-alpha.2 <0.2.4-0'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh-host-directory-picker-browse':
+        optional: true
+      '@deepseek-ai/dsh-host-webserver':
+        optional: true
+      '@deepseek-ai/dsh-user-approval':
+        optional: true
+
+  dsh-reply-session-references@https://codeload.github.com/tunaflsh/dsh-reply-session-references/tar.gz/47780901471d4ca8b941968f55520b456b5229f7:
+    resolution: {gitHosted: true, integrity: sha512-ex3Kxowr5S+py0uyZB3Sy2G6y89tzRPE4+rEsSPWboVYot6bt8J/6wlRq3Wfa3J4U0gFN1/0VUPkZBb3+9rPcQ==, tarball: https://codeload.github.com/tunaflsh/dsh-reply-session-references/tar.gz/47780901471d4ca8b941968f55520b456b5229f7}
+    version: 0.1.0
+    engines: {node: '>=22'}
+
+  dsh-rewind-plugin@https://codeload.github.com/tunaflsh/dsh-rewind/tar.gz/7301bb77b566862addd1027ae9042a9a07d08fe4:
+    resolution: {gitHosted: true, integrity: sha512-oSfqRIt7EDvNMU5Sz3Ajl/ZbFdW+CXfPWFTISl1cELeN8EkfrpqECkcYjVwhJMb+xbe6owR3h2LiQmvNW5DYcg==, tarball: https://codeload.github.com/tunaflsh/dsh-rewind/tar.gz/7301bb77b566862addd1027ae9042a9a07d08fe4}
+    version: 0.24.1
+    engines: {dsh: '>=0.2.2-rc.1 <0.3.0-0'}
+    peerDependencies:
+      '@deepseek-ai/cordis': ^4.1.0
+      '@deepseek-ai/dsh-client-connection': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-client-locale': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-client-ui-commands': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-client-ui-plugin-manager': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-client-ui-primitives': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-client-ui-settings': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-client-ui-slots': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-commands': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-fs': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-home-paths': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-llm': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-sandbox': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-session': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-settings': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-tools': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh-working-directory': '>=0.2.2-rc.1 <0.3.0-0'
+      '@deepseek-ai/schemastery': ^3.19.0
+    peerDependenciesMeta:
+      '@deepseek-ai/cordis':
+        optional: true
+      '@deepseek-ai/dsh-client-connection':
+        optional: true
+      '@deepseek-ai/dsh-client-locale':
+        optional: true
+      '@deepseek-ai/dsh-client-ui-commands':
+        optional: true
+      '@deepseek-ai/dsh-client-ui-plugin-manager':
+        optional: true
+      '@deepseek-ai/dsh-client-ui-primitives':
+        optional: true
+      '@deepseek-ai/dsh-client-ui-settings':
+        optional: true
+      '@deepseek-ai/dsh-client-ui-slots':
+        optional: true
+      '@deepseek-ai/dsh-commands':
+        optional: true
+      '@deepseek-ai/dsh-fs':
+        optional: true
+      '@deepseek-ai/dsh-home-paths':
+        optional: true
+      '@deepseek-ai/dsh-llm':
+        optional: true
+      '@deepseek-ai/dsh-sandbox':
+        optional: true
+      '@deepseek-ai/dsh-session':
+        optional: true
+      '@deepseek-ai/dsh-settings':
+        optional: true
+      '@deepseek-ai/dsh-tools':
+        optional: true
+      '@deepseek-ai/dsh-working-directory':
+        optional: true
+      '@deepseek-ai/schemastery':
+        optional: true
+
+  dsh-safe-plugin-manager@https://codeload.github.com/tunaflsh/dsh-safe-plugin-manager/tar.gz/a6b0f54c094db7eb5dbfe21eaddcf0edcfddc837:
+    resolution: {gitHosted: true, integrity: sha512-IQfKgZ31eXq2tLTqhDoA5wy8zOfjGfE0jpaAEj9zekQL/yJ4k2u0ftCo/BBol7eS/Fiq+louANyeBIpcdgiXRw==, tarball: https://codeload.github.com/tunaflsh/dsh-safe-plugin-manager/tar.gz/a6b0f54c094db7eb5dbfe21eaddcf0edcfddc837}
+    version: 0.1.2
+    engines: {node: '>=22.19.0'}
+
+  dsh-subagent-archive@https://codeload.github.com/tunaflsh/dsh-subagent-archive/tar.gz/ef1c351439e493170012dde72092bbfe8dfaee9c:
+    resolution: {gitHosted: true, integrity: sha512-U8moGJGiXDS88zp8WNXbeLso+TpaaTJhJtIsX7H51eQ5w4ll/YOViDhL27oUCD2iwklRU/2/Ton9z/AiifqW+g==, tarball: https://codeload.github.com/tunaflsh/dsh-subagent-archive/tar.gz/ef1c351439e493170012dde72092bbfe8dfaee9c}
+    version: 0.1.0
+    engines: {dsh: '>=0.2.2-rc.5 <0.3.0', node: ^22.19.0 || >=24.0.0}
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.2.2-rc.5 <0.3.0'
+
+  dsh-tether-host-android-arm64@0.1.35:
+    resolution: {integrity: sha512-BtKaTYrrChuPNomxrz9juEpqxU7dxv+m/1RDyAajni9jZaEpT5GA+a1Ug1BE2RjVmNBuaTNfx1qoEbKbmMbrBw==}
+    cpu: [arm64]
+    os: [android]
+
+  dsh-tether-host-darwin-arm64@0.1.35:
+    resolution: {integrity: sha512-fSofZ0zNH5PYr3CXox1yoiF0rP99RDzxaEQX7pYfnxFN8D7MyVsqbKs3dRV+a0GIh86l/xiWcP7CINqL1lLd0w==}
+    cpu: [arm64]
+    os: [darwin]
+
+  dsh-tether-host-darwin-x64@0.1.35:
+    resolution: {integrity: sha512-ICwIpwI3UFOUQlwRVCBU0S1ZA65G703jutlRIvoWecnYG7osR0P0XJjwnV6oguZvyZCw/xehYuIg8jWTRCF3lA==}
+    cpu: [x64]
+    os: [darwin]
+
+  dsh-tether-host-linux-arm64@0.1.35:
+    resolution: {integrity: sha512-/Ls7DSyDnLSWD+f/h3eowX1HTKbtoggnW4PDlwvBoerZ+m76MLadtUU2Z7CfzkBVI4NAzEToxNEECHjE9pekjQ==}
+    cpu: [arm64]
+    os: [linux]
+
+  dsh-tether-host-linux-x64@0.1.35:
+    resolution: {integrity: sha512-t3ifys0zA7AXBTSx9GX/DJ6WUDKVWoXDl0IliG199wZvOpVQ5tt+UfYH0hwoDJlMvIbs22ROfGIM6dIKmpFvwA==}
+    cpu: [x64]
+    os: [linux]
+
+  dsh-tether-host-win32-x64@0.1.35:
+    resolution: {integrity: sha512-/pac0zbRWMG0QE0D+ufDOOcbAukPOAjCVy45M/d8aGuZJsaX7Xepv22cscx31JuaBfB+ZHDObtP5GjtK3kLILQ==}
+    cpu: [x64]
+    os: [win32]
+
+  dsh-todo-notes@https://codeload.github.com/tunaflsh/dsh-todo-notes/tar.gz/ec3deb21abb128c302af76dd4a9c8ebddbbddefa:
+    resolution: {gitHosted: true, integrity: sha512-CBdRSLTMatDuShBkBw9bMKZXuNYq8qlqoqeasc18KlLgkxZgRCKNkaWOfepMDGxsdqd/ypGAVoCI0zsZ15E2ug==, tarball: https://codeload.github.com/tunaflsh/dsh-todo-notes/tar.gz/ec3deb21abb128c302af76dd4a9c8ebddbbddefa}
+    version: 1.0.4
+
+  dsh-tool-gate@https://codeload.github.com/tunaflsh/dsh-tool-gate/tar.gz/8c3aa3f374a583e2ee030fc3ff2dbcdc550befcd:
+    resolution: {gitHosted: true, integrity: sha512-7kgAyiJLncl0CjJzcVhBWte3riLUjR//lQFndELj1U1Bxq9A5at422Jo+Jb+I1P3C00o5rSjmYlsuERbidSNBw==, tarball: https://codeload.github.com/tunaflsh/dsh-tool-gate/tar.gz/8c3aa3f374a583e2ee030fc3ff2dbcdc550befcd}
+    version: 0.1.0
+
+  style-mod@4.1.4:
+    resolution: {integrity: sha512-XXWIQt633/EpAFx8aZDOTjBzrCaGmhvEQlQo6MVPfa2OzO2cWo+4hV9h+6UkHYlXGfy+ODXKUdP7Pthmcu5ATw==}
+
+  w3c-keyname@2.2.8:
+    resolution: {integrity: sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ==}
+
+snapshots:
+
+  '@beihaizb/dsh-notebook@0.4.2':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/commands': 6.11.1
+      '@codemirror/lang-python': 6.2.1
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/theme-one-dark': 6.1.3
+      '@codemirror/view': 6.43.15
+
+  '@codemirror/autocomplete@6.20.4':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@lezer/common': 1.5.5
+
+  '@codemirror/commands@6.11.1':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@lezer/common': 1.5.5
+
+  '@codemirror/lang-python@6.2.1':
+    dependencies:
+      '@codemirror/autocomplete': 6.20.4
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@lezer/common': 1.5.5
+      '@lezer/python': 1.1.19
+
+  '@codemirror/language@6.13.1':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      '@codemirror/streamparser': 6.0.0
+      '@codemirror/view': 6.43.15
+      '@lezer/common': 1.5.5
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.12
+      style-mod: 4.1.4
+
+  '@codemirror/state@6.7.6':
+    dependencies:
+      '@marijn/find-cluster-break': 1.0.4
+
+  '@codemirror/streamparser@6.0.0': {}
+
+  '@codemirror/theme-one-dark@6.1.3':
+    dependencies:
+      '@codemirror/language': 6.13.1
+      '@codemirror/state': 6.7.6
+      '@codemirror/view': 6.43.15
+      '@lezer/highlight': 1.2.5
+
+  '@codemirror/view@6.43.15':
+    dependencies:
+      '@codemirror/state': 6.7.6
+      crelt: 1.0.7
+      style-mod: 4.1.4
+      w3c-keyname: 2.2.8
+
+  '@deepseek-ai/cosmokit@1.9.0': {}
+
+  '@deepseek-ai/schemastery@3.19.0':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.9.0
+      '@standard-schema/spec': 1.1.0
+
+  '@lezer/common@1.5.5': {}
+
+  '@lezer/highlight@1.2.5':
+    dependencies:
+      '@lezer/common': 1.5.5
+
+  '@lezer/lr@1.4.12':
+    dependencies:
+      '@lezer/common': 1.5.5
+
+  '@lezer/python@1.1.19':
+    dependencies:
+      '@lezer/common': 1.5.5
+      '@lezer/highlight': 1.2.5
+      '@lezer/lr': 1.4.12
+
+  '@marijn/find-cluster-break@1.0.4': {}
+
+  '@morlay/dsh-sandbox-local@file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-dsh-sandbox-local-0.0.16.tgz(@deepseek-ai/cosmokit@1.9.0)(@deepseek-ai/schemastery@3.19.0)':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.9.0
+      '@deepseek-ai/schemastery': 3.19.0
+
+  '@morlay/sandbox-profile@file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-sandbox-profile-0.0.14.tgz(@deepseek-ai/cosmokit@1.9.0)(@deepseek-ai/schemastery@3.19.0)':
+    dependencies:
+      '@morlay/dsh-sandbox-local': file:../../../../dsh/dsh-sandbox-local/.local/artifacts/morlay-dsh-sandbox-local-0.0.16.tgz(@deepseek-ai/cosmokit@1.9.0)(@deepseek-ai/schemastery@3.19.0)
+    transitivePeerDependencies:
+      - '@deepseek-ai/cordis'
+      - '@deepseek-ai/cosmokit'
+      - '@deepseek-ai/dsh-agent'
+      - '@deepseek-ai/dsh-client-locale'
+      - '@deepseek-ai/dsh-client-ui-slots'
+      - '@deepseek-ai/dsh-fs'
+      - '@deepseek-ai/dsh-fs-local'
+      - '@deepseek-ai/dsh-fs-sandbox'
+      - '@deepseek-ai/dsh-sandbox'
+      - '@deepseek-ai/dsh-sandbox-local'
+      - '@deepseek-ai/dsh-sandbox-policy'
+      - '@deepseek-ai/dsh-session'
+      - '@deepseek-ai/dsh-system-prompt'
+      - '@deepseek-ai/dsh-user-approval'
+      - '@deepseek-ai/schemastery'
+
+  '@reed-io/dsh-workspace-move@0.2.5': {}
+
+  '@standard-schema/spec@1.1.0': {}
+
+  crelt@1.0.7: {}
+
+  cua-computer-use@0.2.0(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-better-workspace@https://codeload.github.com/tunaflsh/dsh-better-workspace/tar.gz/cc21c26ab4ece291f1d7a5dd3d0c63afd7b0328e(@deepseek-ai/schemastery@3.19.0):
+    dependencies:
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-conversation-find@0.3.5: {}
+
+  dsh-job-monitor@3.6.5: {}
+
+  dsh-markdown-bubble@https://codeload.github.com/tunaflsh/dsh-markdown-bubble/tar.gz/1f24d072e9b3934f9762291e8905150517840d1a: {}
+
+  dsh-mermaid@0.5.2: {}
+
+  dsh-notify@https://github.com/Zhiyi-Zhao/dsh-notify/releases/download/v0.1.0/dsh-notify-0.1.0.tgz: {}
+
+  dsh-plugin-agent-tree@https://codeload.github.com/tunaflsh/dsh-agent-tree/tar.gz/a38010f6e9a9bb55cbc5adb488f43d4f6fe0b4c8: {}
+
+  dsh-plugin-tether@https://codeload.github.com/tunaflsh/dsh-tether/tar.gz/7294ffcd1ff14004d16e37d4dd7c835f2337e9e2:
+    optionalDependencies:
+      dsh-tether-host-android-arm64: 0.1.35
+      dsh-tether-host-darwin-arm64: 0.1.35
+      dsh-tether-host-darwin-x64: 0.1.35
+      dsh-tether-host-linux-arm64: 0.1.35
+      dsh-tether-host-linux-x64: 0.1.35
+      dsh-tether-host-win32-x64: 0.1.35
+
+  dsh-reply-session-references@https://codeload.github.com/tunaflsh/dsh-reply-session-references/tar.gz/47780901471d4ca8b941968f55520b456b5229f7: {}
+
+  dsh-rewind-plugin@https://codeload.github.com/tunaflsh/dsh-rewind/tar.gz/7301bb77b566862addd1027ae9042a9a07d08fe4(@deepseek-ai/schemastery@3.19.0):
+    optionalDependencies:
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-safe-plugin-manager@https://codeload.github.com/tunaflsh/dsh-safe-plugin-manager/tar.gz/a6b0f54c094db7eb5dbfe21eaddcf0edcfddc837: {}
+
+  dsh-subagent-archive@https://codeload.github.com/tunaflsh/dsh-subagent-archive/tar.gz/ef1c351439e493170012dde72092bbfe8dfaee9c: {}
+
+  dsh-tether-host-android-arm64@0.1.35:
+    optional: true
+
+  dsh-tether-host-darwin-arm64@0.1.35:
+    optional: true
+
+  dsh-tether-host-darwin-x64@0.1.35:
+    optional: true
+
+  dsh-tether-host-linux-arm64@0.1.35:
+    optional: true
+
+  dsh-tether-host-linux-x64@0.1.35:
+    optional: true
+
+  dsh-tether-host-win32-x64@0.1.35:
+    optional: true
+
+  dsh-todo-notes@https://codeload.github.com/tunaflsh/dsh-todo-notes/tar.gz/ec3deb21abb128c302af76dd4a9c8ebddbbddefa:
+    dependencies:
+      '@deepseek-ai/schemastery': 3.19.0
+
+  dsh-tool-gate@https://codeload.github.com/tunaflsh/dsh-tool-gate/tar.gz/8c3aa3f374a583e2ee030fc3ff2dbcdc550befcd: {}
+
+  style-mod@4.1.4: {}
+
+  w3c-keyname@2.2.8: {}

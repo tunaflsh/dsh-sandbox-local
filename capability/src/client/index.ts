@@ -3,7 +3,7 @@
 
 import type { Context } from "@deepseek-ai/cordis";
 import type {} from "@deepseek-ai/dsh-client-locale/client";
-import type {} from "@deepseek-ai/dsh-client-ui-slots";
+import type {} from "@deepseek-ai/dsh-client-ui-slots/client";
 import { en, zh, type SandboxFieldLocaleKey } from "./locales.ts";
 
 // 本包 host 行 id：行配置页读的就是这个命名空间。
@@ -25,7 +25,7 @@ const FIELDS = [
 // 本页字典的命名空间。
 export const NS = "settings.sandbox-local";
 
-declare module "@deepseek-ai/dsh-client-ui-slots" {
+declare module "@deepseek-ai/dsh-client-ui-slots/client" {
   interface LocaleNamespaceMap {
     // 设置页里这一行的字段文案。
     "settings.sandbox-local": SandboxFieldLocaleKey;
