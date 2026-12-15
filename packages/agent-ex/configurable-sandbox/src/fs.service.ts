@@ -22,6 +22,7 @@ import { inject, Injectable, type Context } from "@morlay/zephyr";
 import { fromCordis } from "@morlay/zephyr/compat";
 import { SandboxRules, type SandboxSettings } from "@morlay/configurable-sandbox/contract";
 import { isPathUnder } from "./containment.ts";
+import { currentPresetOf } from "./presets.ts";
 import { hasMethodOf, serviceNamedOf, stringOf } from "./shape.ts";
 import {
   compileRules,
@@ -86,10 +87,13 @@ export class ConfigurableFileSystem extends LocalFileSystem {
 
   private readonly policy: SandboxPolicy;
 
+  private readonly ctx: UpstreamFsContext;
+
   private readonly compiled = new Map<string, CompiledRules>();
 
   constructor(ctx: UpstreamFsContext, config: UpstreamFsConfig) {
     super(ctx, config);
+    this.ctx = ctx;
     this.rules = requiredServiceOf(ctx, RULES_DEP, isSandboxRules);
     this.policy = requiredServiceOf(ctx, POLICY_DEP, isSandboxPolicy);
   }
@@ -104,7 +108,7 @@ export class ConfigurableFileSystem extends LocalFileSystem {
   ): Promise<FsTarget> {
     const target = await super.resolve(path, opts);
     this.assertNotDenied(
-      this.rulesFor(this.policy.resolve().workspaceRoot),
+      this.readRulesFor(this.policy.resolve().workspaceRoot),
       target.targetKey,
       target.displayPath,
     );
@@ -199,7 +203,8 @@ export class ConfigurableFileSystem extends LocalFileSystem {
     sandboxPolicy?: SandboxExecutionPolicy,
   ): Promise<FsTarget> {
     const policy = sandboxPolicy ?? this.policy.resolve();
-    const rules = this.rulesFor(policy.workspaceRoot);
+    const preset = currentPresetOf(this.ctx, policy.sessionId);
+    const rules = this.rulesFor(policy.workspaceRoot, preset);
     this.assertWritable(rules, target.targetKey, target.displayPath);
     if (policy.mode === "danger-full-access") return target;
     if (policy.mode === "read-only") {
@@ -221,11 +226,21 @@ export class ConfigurableFileSystem extends LocalFileSystem {
   }
 
   // 规则源是启动时读一次的那份：按工作区缓存编译结果。
-  private rulesFor(workspaceRoot: string): CompiledRules {
-    const cached = this.compiled.get(workspaceRoot);
+  private rulesFor(workspaceRoot: string, preset: string | undefined): CompiledRules {
+    const key = `${workspaceRoot}\u0000${preset ?? ""}`;
+    const cached = this.compiled.get(key);
     if (cached !== undefined) return cached;
-    const compiled = compileRules(this.rules.source(), workspaceRoot);
-    this.compiled.set(workspaceRoot, compiled);
+    const compiled = compileRules(this.rules.sourceFor(preset), workspaceRoot);
+    this.compiled.set(key, compiled);
+    return compiled;
+  }
+
+  private readRulesFor(workspaceRoot: string): CompiledRules {
+    const key = `${workspaceRoot}\u0000read`;
+    const cached = this.compiled.get(key);
+    if (cached !== undefined) return cached;
+    const compiled = compileRules(this.rules.readSource(), workspaceRoot);
+    this.compiled.set(key, compiled);
     return compiled;
   }
 }

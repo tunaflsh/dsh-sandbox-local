@@ -14,6 +14,7 @@ import type { ApprovalPolicy } from "@morlay/dsh-permission/contract";
 import { SandboxPolicy } from "@morlay/dsh-sandbox/contract";
 import { inject, Injectable, type Context, type OnInit } from "@morlay/zephyr";
 import { SandboxRules } from "@morlay/configurable-sandbox/contract";
+import { currentPresetOf } from "./presets.ts";
 import { hasMethodOf, isRecord, propertyOf, serviceNamedOf, stringOf } from "./shape.ts";
 import { AgentCreated } from "./events.ts";
 import {
@@ -161,7 +162,10 @@ export class SandboxRuntimeContexts implements OnInit {
 
   private readonly installed = new WeakSet<Agent>();
 
+  private ctx: Context | undefined;
+
   onInit(ctx: Context): void {
+    this.ctx = ctx;
     this.created$.on(({ agent }) => {
       this.install(agent);
     });
@@ -184,7 +188,6 @@ export class SandboxRuntimeContexts implements OnInit {
 
   // 在该 agent 的 scope 上注册同名 `sandbox:policy`：装配时遮蔽全局那条。
   private registerSandboxPolicy(prompt: PromptRegistry): void {
-    const rules = this.rules.source();
     const policy = this.policy;
     prompt.context({
       name: SANDBOX_POLICY_CONTEXT,
@@ -192,7 +195,11 @@ export class SandboxRuntimeContexts implements OnInit {
       text: (context) => {
         const session = agentInAssembleContextOf(context)?.session;
         if (session === undefined) return "";
-        return renderPolicyContext(policy.resolve(resolveRequestOf(session)), rules);
+        const preset = currentPresetOf(this.ctx, session.id);
+        return renderPolicyContext(
+          policy.resolve(resolveRequestOf(session)),
+          this.rules.sourceFor(preset),
+        );
       },
     });
   }

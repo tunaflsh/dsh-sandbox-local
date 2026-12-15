@@ -11,7 +11,9 @@ import { inject, Injectable, Logger, type Context, type OnInit } from "@morlay/z
 import { AppEnv, parseToml } from "@morlay/zephyr-app";
 import { SandboxFile } from "@morlay/configurable-sandbox/contract";
 import { SandboxRules, type SandboxSettings } from "@morlay/configurable-sandbox/contract";
-import { ruleSourceOf, type RuleSource, type SkippedAccessEntry } from "./rules.ts";
+import { type RuleSource, type SkippedAccessEntry } from "./rules.ts";
+import { AccessCatalog } from "./presets.ts";
+import type { SandboxPresetSettings } from "@morlay/configurable-sandbox/contract";
 
 // 认得的顶层字段；其余一律按坏配置处理。
 const KNOWN_KEYS: ReadonlySet<string> = new Set([
@@ -21,6 +23,7 @@ const KNOWN_KEYS: ReadonlySet<string> = new Set([
   "probeTimeoutMs",
   "cwd",
   "diffBasisMaxBytes",
+  "presets",
   "hostPid",
 ]);
 
@@ -45,6 +48,7 @@ function defaults(cwd: string): SandboxSettings {
     probeTimeoutMs: 5_000,
     cwd,
     diffBasisMaxBytes: 10 * 1024 * 1024,
+    presets: {},
     hostPid: false,
   };
 }
@@ -92,10 +96,41 @@ function text(value: unknown, field: string, fallback: string): string {
   return value;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 function booleanOf(value: unknown, field: string, fallback: boolean): boolean {
   if (value === undefined) return fallback;
   if (typeof value !== "boolean") throw new TypeError(`"${field}" must be a boolean`);
   return value;
+}
+
+/**
+ * `[presets.<name>]` 表：每个预设只认 `access`，未知字段整份按坏配置处理。
+ * @param value - 文档里的 `presets` 字段。
+ * @returns 归一化后的预设表。
+ */
+function presets(value: unknown): Readonly<Record<string, SandboxPresetSettings>> {
+  if (value === undefined) return {};
+  if (!isRecord(value)) throw new TypeError('"presets" must be a table');
+  const result: Record<string, SandboxPresetSettings> = {};
+  for (const [name, raw] of Object.entries(value)) {
+    if (!isRecord(raw)) throw new TypeError(`"presets.${name}" must be a table`);
+    const unknown = Object.keys(raw).filter((key) => key !== "access" && key !== "hostPid");
+    if (unknown.length > 0) {
+      throw new TypeError(`"presets.${name}" has unknown field(s) ${unknown.join(", ")}`);
+    }
+    const hostPid = raw["hostPid"];
+    if (hostPid !== undefined && typeof hostPid !== "boolean") {
+      throw new TypeError(`"presets.${name}.hostPid" must be a boolean`);
+    }
+    result[name] = {
+      access: accessEntries(raw["access"]),
+      ...(hostPid === undefined ? {} : { hostPid }),
+    };
+  }
+  return result;
 }
 
 @Injectable()
@@ -115,7 +150,7 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
   // 惰性建：字段初始化器那一刻 `inject(AppEnv)` 还只是占位，读不到真值。
   private state: SandboxSettings | undefined;
 
-  private readonly rules: RuleSource = emptySource();
+  private catalog: AccessCatalog | undefined;
 
   async onInit(_ctx: Context): Promise<void> {
     const raw = await this.file.read();
@@ -123,7 +158,7 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
     const loaded = this.load(raw);
     if (loaded === undefined) return;
     Object.assign(this.settings(), loaded.settings);
-    Object.assign(this.rules, loaded.source);
+    this.catalog = loaded.catalog;
   }
 
   settings(): SandboxSettings {
@@ -132,15 +167,25 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
   }
 
   source(): RuleSource {
-    return this.rules;
+    return this.catalog?.baseline() ?? emptySource();
   }
 
-  hostPidFor(_preset: string | undefined): boolean {
-    return this.settings().hostPid;
+  sourceFor(preset: string | undefined): RuleSource {
+    return this.catalog?.sourceFor(preset) ?? this.source();
+  }
+
+  readSource(): RuleSource {
+    return this.catalog?.readSource() ?? this.source();
+  }
+
+  hostPidFor(preset: string | undefined): boolean {
+    return this.catalog?.hostPidFor(preset) ?? this.settings().hostPid;
   }
 
   // 解析一份 toml；任何一处坏掉都给 `undefined`（= 沿用默认值与空规则），并 warn 一条点名。
-  private load(raw: string): { settings: SandboxSettings; source: RuleSource } | undefined {
+  private load(
+    raw: string,
+  ): { settings: SandboxSettings; catalog: AccessCatalog } | undefined {
     let document: Record<string, unknown>;
     try {
       // 编码规则只有一份（框架层 parseToml，与 dsh-setting / session-mode 同一面）：坏文本它如实抛，
@@ -176,6 +221,7 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
           "diffBasisMaxBytes",
           base.diffBasisMaxBytes,
         ),
+        presets: presets(document["presets"]),
         hostPid: booleanOf(document["hostPid"], "hostPid", base.hostPid),
       };
     } catch (error) {
@@ -183,9 +229,17 @@ export class SandboxRulesDefault extends SandboxRules implements OnInit {
     }
 
     try {
+      const layers = () => ({
+        access: settings.access,
+        presets: settings.presets,
+        hostPid: settings.hostPid,
+      });
+      const probe = new AccessCatalog(layers, process.env);
+      // 预设里无法展开的条目在加载期就要失败，否则要到第一次会话用到它才发现整份配置坏了。
+      probe.sources();
       return {
         settings,
-        source: ruleSourceOf(settings.access, process.env, (skipped) => this.skip(skipped)),
+        catalog: new AccessCatalog(layers, process.env, (skipped) => this.skip(skipped)),
       };
     } catch (error) {
       // 条目坏掉时整份规则都不用：半套规则比没有规则更危险。

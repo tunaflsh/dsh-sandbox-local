@@ -15,6 +15,7 @@ import { inject, Injectable, Logger, type Context } from "@morlay/zephyr";
 import { fromCordis } from "@morlay/zephyr/compat";
 import { SandboxRules, type SandboxSettings } from "@morlay/configurable-sandbox/contract";
 import { extendConfinedArgv, keepCallerPidNamespace } from "./dialects.ts";
+import { currentPresetOf } from "./presets.ts";
 import { hasMethodOf, serviceNamedOf } from "./shape.ts";
 import {
   compileRules,
@@ -66,10 +67,13 @@ export class ConfigurableSandboxProvider extends LocalSandboxProvider {
   // `#` 私有：与包在外面的 Provider 字段不会撞名（TS 的 `private` 会）。
   private readonly rules: SandboxRules;
 
+  private readonly ctx: UpstreamSandboxContext;
+
   private readonly compiled = new Map<string, CompiledRules>();
 
   constructor(ctx: UpstreamSandboxContext, config: UpstreamSandboxConfig) {
     super(ctx, config);
+    this.ctx = ctx;
     this.rules = requiredRulesOf(ctx, RULES_DEP);
   }
 
@@ -79,10 +83,11 @@ export class ConfigurableSandboxProvider extends LocalSandboxProvider {
     signal?: AbortSignal,
   ): Promise<ConfinedArgv> {
     const confined = await super.confine(argv, policy, signal);
-    const wrapped = this.rules.hostPidFor(undefined)
+    const preset = currentPresetOf(this.ctx, policy.sessionId);
+    const wrapped = this.rules.hostPidFor(preset)
       ? keepCallerPidNamespace(confined.argv)
       : confined.argv;
-    const rules = this.rulesFor(policy.workspaceRoot);
+    const rules = this.rulesFor(policy.workspaceRoot, preset);
     // `rw` 只在 `workspace-write` 下生效：显式选定的只读边界不因额外可写根放松。
     const effective = policy.mode === "workspace-write" ? rules : withoutAllowRoots(rules);
     if (isEmptyRules(effective)) {
@@ -92,11 +97,12 @@ export class ConfigurableSandboxProvider extends LocalSandboxProvider {
   }
 
   // 规则源是启动时读一次的那份：按工作区缓存编译结果。
-  private rulesFor(workspaceRoot: string): CompiledRules {
-    const cached = this.compiled.get(workspaceRoot);
+  private rulesFor(workspaceRoot: string, preset: string | undefined): CompiledRules {
+    const key = `${workspaceRoot}\u0000${preset ?? ""}`;
+    const cached = this.compiled.get(key);
     if (cached !== undefined) return cached;
-    const compiled = compileRules(this.rules.source(), workspaceRoot);
-    this.compiled.set(workspaceRoot, compiled);
+    const compiled = compileRules(this.rules.sourceFor(preset), workspaceRoot);
+    this.compiled.set(key, compiled);
     return compiled;
   }
 }

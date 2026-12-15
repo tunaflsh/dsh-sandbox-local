@@ -34,12 +34,13 @@ runnerCommand = [] # 可选；空数组 = 按平台自带链选
 ```
 
 - **`access`** _string[]_：规则条目，前缀 `rw` / `r-` / `dev` / `--`；缺省 `[]`。`dev` 绑定设备（bwrap 用 `--dev-bind-try`）。
+- **`presets`** _table_：`[presets.<name>] access = [...]`，按 `/permission <name>` 选中的权限预设追加/覆盖规则。同一个路径/模式会覆盖基线里的同名条目（可放开也可收紧），没提到的条目照旧继承；子代理沿 `parentSession` 继承父会话的预设。
+- **`hostPid`** _boolean_：`true` 时 bwrap 子进程去掉 `--unshare-pid`，留在调用方的 PID namespace 里；缺省 `false`。`[presets.<name>] hostPid` 覆盖顶层默认。
 - **`runnerCommand`** _string[]_：沙箱 runner 的命令；缺省 `[]`（按平台选）。
 - **`runnerFailureSignatures`** _string[]_：runner 失败的特征串；缺省 `[]`。
 - **`probeTimeoutMs`** _number_：探测超时；缺省 `5000`。
 - **`cwd`** _string_：工作目录；缺省 `AppEnv.defaultWorkingDirectory`（新会话的起始目录）。
 - **`diffBasisMaxBytes`** _number_：diff 基准上限；缺省 `10 MiB`。
-- **`hostPid`** _boolean_：`true` 时 bwrap 子进程去掉 `--unshare-pid`，留在调用方的 PID namespace 里；缺省 `false`。
 
 写坏一份 toml 不会让宿主起不来：整份按「没有规则」处理并 `warn` 一条点名（文件路径 + 坏在哪）。
 
