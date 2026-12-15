@@ -28,6 +28,7 @@ describe("sandbox.toml", () => {
         allowWrite: ["/cache"],
         readOnly: ["/ro"],
         deny: ["**/*.pem"],
+        devices: [],
       });
     } finally {
       await dispose();
@@ -44,7 +45,7 @@ describe("sandbox.toml", () => {
         probeTimeoutMs: 5_000,
         diffBasisMaxBytes: 10 * 1024 * 1024,
       });
-      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
     } finally {
       await dispose();
     }
@@ -53,7 +54,7 @@ describe("sandbox.toml", () => {
   test("坏文件（不是 TOML）：退到没有规则，仍起得来", async () => {
     const { rules, dispose } = await loadRules("access = [");
     try {
-      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
       expect(rules.settings().probeTimeoutMs).toBe(5_000);
     } finally {
       await dispose();
@@ -65,7 +66,7 @@ describe("sandbox.toml", () => {
       ['access = ["-- *.pem"]', 'unknownField = "ignored"', "diffBasisMaxBytes = 4096"].join("\n"),
     );
     try {
-      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
       expect(rules.settings().diffBasisMaxBytes).toBe(10 * 1024 * 1024);
     } finally {
       await dispose();
@@ -77,7 +78,7 @@ describe("sandbox.toml", () => {
       ['access = ["-- *.pem"]', 'probeTimeoutMs = "not a number"'].join("\n"),
     );
     try {
-      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
     } finally {
       await dispose();
     }
@@ -86,7 +87,7 @@ describe("sandbox.toml", () => {
   test("条目语法不对：同样退到没有规则", async () => {
     const { rules, dispose } = await loadRules('access = ["x /cache"]');
     try {
-      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
     } finally {
       await dispose();
     }
@@ -105,6 +106,7 @@ describe("sandbox.toml", () => {
         allowWrite: ["/cache"],
         readOnly: [],
         deny: ["**/*.pem"],
+        devices: [],
       });
       expect(warns).toHaveLength(1);
       expect(warns[0]).toContain("skips the access entry");
@@ -126,7 +128,7 @@ describe("sandbox.toml", () => {
       ].join("\n"),
     );
     try {
-      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+      expect(rules.source()).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
       expect(warns).toHaveLength(1);
       expect(warns[0]).toContain("unusable access entry");
       expect(warns[0]).toContain("DSH_SANDBOX_TEST_UNSET");

@@ -42,6 +42,7 @@ describe("sandbox:policy 文本", () => {
         allowWrite: ["/cache"],
         readOnly: ["/ro"],
         deny: ["**/*.pem"],
+        devices: [],
       },
     );
 
@@ -72,5 +73,5 @@ describe("approval:policy 文本", () => {
 });
 
 function emptyRules() {
-  return { allowWrite: [], readOnly: [], deny: [] };
+  return { allowWrite: [], readOnly: [], deny: [], devices: [] };
 }

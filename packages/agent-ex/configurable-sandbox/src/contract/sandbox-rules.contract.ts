@@ -17,6 +17,8 @@ export interface RuleSource {
   readonly readOnly: readonly string[];
 
   readonly deny: readonly string[];
+
+  readonly devices: readonly string[];
 }
 
 // `sandbox.toml` 的六个字段：启动时读一次，之后不再变（本部署没有配置页）。

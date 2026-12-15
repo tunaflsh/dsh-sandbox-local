@@ -151,6 +151,15 @@ describe("extendConfinedArgv", () => {
     expect(extended).not.toContain(`--ro-bind-try ${deniedFile}`);
   });
 
+  test("bwrap：dev 用 --dev-bind-try", async () => {
+    const extended = (await extendConfinedArgv(
+      BWRAP_ARGV,
+      rules({ access: ["dev /dev/dri", "dev /dev/snd"] }),
+    )).join(" ");
+    expect(extended).toContain("--dev-bind-try /dev/dri /dev/dri");
+    expect(extended).toContain("--dev-bind-try /dev/snd /dev/snd");
+  });
+
   test("bwrap：-- 目录只保留最外层", async () => {
     const { deniedDir } = await fixtures;
     const extended = await extendConfinedArgv(

@@ -46,11 +46,13 @@ describe("parseAccess", () => {
       "-- mise.*.toml",
       "rw build",
       "r- {{ env.XDG_STATE_HOME }}",
+      "dev /dev/dri",
       "-- **/*.pem",
     ]);
     expect(parsed.allowWrite).toEqual(["/cache", "build"]);
     expect(parsed.readOnly).toEqual(["/config", "{{ env.XDG_STATE_HOME }}"]);
     expect(parsed.deny).toEqual(["mise.*.toml", "**/*.pem"]);
+    expect(parsed.devices).toEqual(["/dev/dri"]);
   });
 
   test("解析多行文本形式（每行一条），空行与缩进忽略", () => {
@@ -62,9 +64,9 @@ describe("parseAccess", () => {
   });
 
   test("空配置与未配置等价", () => {
-    expect(parseAccess(undefined)).toEqual({ allowWrite: [], readOnly: [], deny: [] });
-    expect(parseAccess([])).toEqual({ allowWrite: [], readOnly: [], deny: [] });
-    expect(parseAccess("\n\n")).toEqual({ allowWrite: [], readOnly: [], deny: [] });
+    expect(parseAccess(undefined)).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
+    expect(parseAccess([])).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
+    expect(parseAccess("\n\n")).toEqual({ allowWrite: [], readOnly: [], deny: [], devices: [] });
   });
 
   test("缺前缀或前缀后没有路径时报错（规则不因写法歧义而变形）", () => {
@@ -116,6 +118,7 @@ describe("ruleSourceOf", () => {
       allowWrite: ["/cache"],
       readOnly: ["/config"],
       deny: ["**/*.pem"],
+      devices: [],
     });
     expect(skipped).toEqual([
       { entry: "rw {{ env.MISSING }}", variables: ["MISSING"] },
@@ -157,8 +160,18 @@ describe("ruleSourceOf", () => {
       allowWrite: ["/cache"],
       readOnly: ["/config"],
       deny: ["**/*.pem"],
+      devices: [],
     });
     expect(skipped).toEqual([]);
+  });
+
+  test("dev 条目展开环境变量", () => {
+    expect(ruleSourceOf(["dev /dev/dri", "dev {{ env.DEV }}"], { DEV: "/dev/snd" })).toEqual({
+      allowWrite: [],
+      readOnly: [],
+      deny: [],
+      devices: ["/dev/dri", "/dev/snd"],
+    });
   });
 });
 

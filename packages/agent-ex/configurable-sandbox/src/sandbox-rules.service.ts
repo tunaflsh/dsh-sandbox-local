@@ -25,7 +25,7 @@ const KNOWN_KEYS: ReadonlySet<string> = new Set([
 
 // 每次新建：模块级常量会被多个实例（多个 app）共享，前一个用例的规则会漏到后一个。
 function emptySource(): RuleSource {
-  return { allowWrite: [], readOnly: [], deny: [] };
+  return { allowWrite: [], readOnly: [], deny: [], devices: [] };
 }
 
 /**

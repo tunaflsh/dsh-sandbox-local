@@ -33,7 +33,7 @@ access = [
 runnerCommand = [] # 可选；空数组 = 按平台自带链选
 ```
 
-- **`access`** _string[]_：规则条目，前缀 `rw` / `r-` / `--`；缺省 `[]`。
+- **`access`** _string[]_：规则条目，前缀 `rw` / `r-` / `dev` / `--`；缺省 `[]`。`dev` 绑定设备（bwrap 用 `--dev-bind-try`）。
 - **`runnerCommand`** _string[]_：沙箱 runner 的命令；缺省 `[]`（按平台选）。
 - **`runnerFailureSignatures`** _string[]_：runner 失败的特征串；缺省 `[]`。
 - **`probeTimeoutMs`** _number_：探测超时；缺省 `5000`。
