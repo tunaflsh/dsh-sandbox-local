@@ -4,7 +4,7 @@ Standalone DSH sandbox bundle: configurable access rules, per-permission-preset 
 
 This repository is extracted from the `dsh-plugin` monorepo; it has no `upstream` remote, no `vendor/deepseek-harness` checkout and no pnpm workspace. The capability is built from source against the published DSH packages.
 
-Compatibility: `engines.dsh` is `^0.3.0-rc.2`; the current build/test target is DSH `0.3.0-rc.2`.
+Compatibility: `engines.dsh` is `^0.4.0-rc.1`; the current build/test target is DSH `0.4.0-rc.1`.
 
 ## Layout
 
